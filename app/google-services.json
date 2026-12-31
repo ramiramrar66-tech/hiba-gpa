@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "88141096418",
+    "project_id": "moadali-hiba",
+    "storage_bucket": "moadali-hiba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:88141096418:android:4d1df41ee23db7c08685bb",
+        "android_client_info": {
+          "package_name": "com.hiba.moadali"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3x-3jfqX7ELdjaJddQjNeK7wg2X9qR4k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

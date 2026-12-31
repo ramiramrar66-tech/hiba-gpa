@@ -1,0 +1,13 @@
+{
+  "announcement": {
+    "id": "welcome-1",
+    "active": false,
+    "title": "أهلاً بكم في تطبيق معدلي HIBA",
+    "message": "يمكنكم الآن مشاركة ملفات العلامات مباشرة من واتساب وتلغرام إلى التطبيق!",
+    "link": "https://t.me/R1_XO",
+    "linkText": "تواصل معنا عبر تلغرام"
+  },
+  "latestVersion": "1.0.0",
+  "updateNotes": "",
+  "updateUrl": ""
+}

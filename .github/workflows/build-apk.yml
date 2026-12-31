@@ -18,13 +18,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Bundle Offline Web Libraries
+      - name: Bundle Offline Web Libraries & Cairo Font
         run: |
           mkdir -p app/src/main/assets/libs
           curl -fsSL "https://cdn.tailwindcss.com/3.4.17" -o app/src/main/assets/libs/tailwind.js
           curl -fsSL "https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" -o app/src/main/assets/libs/lucide.min.js
           curl -fsSL "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" -o app/src/main/assets/libs/pdf.min.js
           curl -fsSL "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" -o app/src/main/assets/libs/pdf.worker.min.js
+          curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" -o app/src/main/assets/libs/cairo.ttf
           ls -lh app/src/main/assets/libs/
 
       - name: Set up JDK 17
@@ -42,19 +43,19 @@ jobs:
         run: gradle assembleRelease --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk Moadali-HIBA-v1.0.1.apk
+        run: cp app/build/outputs/apk/release/app-release.apk Moadali-HIBA-v1.0.3.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Moadali-HIBA-v1.0.1-APK
-          path: Moadali-HIBA-v1.0.1.apk
+          name: Moadali-HIBA-v1.0.3-APK
+          path: Moadali-HIBA-v1.0.3.apk
 
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
-          name: "معدلي HIBA — الإصدار 1.0.1"
-          body: "يعمل 100% أوفلاين بدون إنترنت + أيقونة عالية الدقة بدون خلفية بيضاء + دعم مشاركة ملفات PDF من واتساب وتلغرام والإشعارات."
-          files: Moadali-HIBA-v1.0.1.apk
+          tag_name: v1.0.3
+          name: "معدلي HIBA — الإصدار 1.0.3"
+          body: "يعمل 100% أوفلاين مع خط Cairo المدمج + أيقونة فيكتور عالية الدقة بحرف H واضح بدون إطار أبيض + دعم مشاركة ملفات PDF من واتساب وتلغرام والإشعارات."
+          files: Moadali-HIBA-v1.0.3.apk
           overwrite_files: true

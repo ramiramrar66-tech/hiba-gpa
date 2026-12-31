@@ -7,9 +7,15 @@
   <script src="./libs/tailwind.js"></script>
   <script src="./libs/lucide.min.js"></script>
   <script src="./libs/pdf.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Cairo';
+      src: url('./libs/cairo.ttf') format('truetype');
+      font-weight: 200 1000;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -59,7 +65,7 @@
     <!-- Top Header -->
     <header class="sticky top-0 z-30 bg-surface-light/95 dark:bg-navy-950/95 backdrop-blur-md px-5 pt-4 pb-3.5 flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800/80">
       <div class="flex items-center gap-3.5">
-        <img id="app-logo-header" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSIjMEYxRTNEIi8+CiAgPCEtLSBMZWZ0IHdoaXRlIGNyb3NzYmFyIC0tPgogIDxyZWN0IHg9IjMzIiB5PSI2NCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gUmlnaHQgcm95YWwgYmx1ZSBjcm9zc2JhciAtLT4KICA8cmVjdCB4PSI1OSIgeT0iNjQiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiMyNTYzRUIiLz4KICA8IS0tIEJhciAxIChMZWZ0LCBXaGl0ZSwgU2hvcnQpIC0tPgogIDxyZWN0IHg9IjI2IiB5PSI1NCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjM4IiByeD0iNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gQmFyIDIgKE1pZGRsZSwgV2hpdGUsIE1lZGl1bSkgLS0+CiAgPHJlY3QgeD0iNTIiIHk9IjM5IiB3aWR0aD0iMTYiIGhlaWdodD0iNTMiIHJ4PSI1IiBmaWxsPSIjRkZGRkZGIi8+CiAgPCEtLSBCYXIgMyAoUmlnaHQsIFJveWFsIEJsdWUsIFRhbGwpIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIyNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjY2IiByeD0iNSIgZmlsbD0iIzI1NjNFQiIvPgo8L3N2Zz4=" alt="شعار معدلي HIBA" class="w-12 h-12 rounded-2xl object-cover shadow-sm ring-1 ring-navy-900/10" />
+        <img id="app-logo-header" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4Ij4KICA8cmVjdCB3aWR0aD0iMTA4IiBoZWlnaHQ9IjEwOCIgcng9IjI0IiBmaWxsPSIjMEYxRTNEIi8+CiAgPCEtLSBMZWZ0IHdoaXRlIGNyb3NzYmFyIC0tPgogIDxyZWN0IHg9IjM4IiB5PSI2MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjYiIGZpbGw9IiNGRkZGRkYiLz4KICA8IS0tIFJpZ2h0IHJveWFsIGJsdWUgY3Jvc3NiYXIgLS0+CiAgPHJlY3QgeD0iNTYiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iNiIgZmlsbD0iIzI1NjNFQiIvPgogIDwhLS0gQmFyIDEgKExlZnQsIFdoaXRlLCBTaG9ydCkgLS0+CiAgPHJlY3QgeD0iMzAiIHk9IjUxIiB3aWR0aD0iMTAiIGhlaWdodD0iMjYiIHJ4PSIzIiBmaWxsPSIjRkZGRkZGIi8+CiAgPCEtLSBCYXIgMiAoTWlkZGxlLCBXaGl0ZSwgTWVkaXVtKSAtLT4KICA8cmVjdCB4PSI0OCIgeT0iNDAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIzNyIgcng9IjMiIGZpbGw9IiNGRkZGRkYiLz4KICA8IS0tIEJhciAzIChSaWdodCwgUm95YWwgQmx1ZSwgVGFsbCkgLS0+CiAgPHJlY3QgeD0iNjYiIHk9IjI5IiB3aWR0aD0iMTAiIGhlaWdodD0iNDgiIHJ4PSIzIiBmaWxsPSIjMjU2M0VCIi8+Cjwvc3ZnPg==" alt="شعار معدلي HIBA" class="w-12 h-12 rounded-2xl object-cover shadow-sm ring-1 ring-navy-900/10" />
         <div>
           <h1 class="text-lg font-black tracking-tight text-navy-900 dark:text-white leading-tight">معدلي HIBA</h1>
           <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">المعهد العالي لإدارة الأعمال</p>
@@ -911,14 +917,7 @@
           </button>
         </section>
 
-        <!-- Current Semester Preview -->
-        <section class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h2 class="text-base font-extrabold text-navy-900 dark:text-white">مواد ${YEAR_LABELS[selectedYear]} — ف${selectedSem}</h2>
-            <button data-goto="courses" class="text-xs font-extrabold text-royal-600 dark:text-royal-500">عرض الكل</button>
-          </div>
-          <div class="space-y-2.5">${previewItems}</div>
-        </section>
+
       `;
     }
 
@@ -927,7 +926,7 @@
       const semData = stats.years[selectedYear]['s' + selectedSem];
       const passInfo = getGpaPassLabel(semData.gpa);
       const yearTabs = [1, 2, 3, 4, 5].map(y => `
-        <button data-select-year="${y}" class="shrink-0 px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all ${y === selectedYear ? 'bg-navy-900 dark:bg-royal-600 text-white shadow-sm' : 'bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800'}">
+        <button data-select-year="${y}" ${y === selectedYear ? 'data-active-year="true"' : ''} class="shrink-0 px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all ${y === selectedYear ? 'bg-navy-900 dark:bg-royal-600 text-white shadow-sm' : 'bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800'}">
           ${YEAR_LABELS[y]}
         </button>
       `).join('');
@@ -1128,8 +1127,8 @@
               return `
                 <div class="bg-surface-light dark:bg-navy-950 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2.5">
                   <div class="min-w-0">
-                    <p class="text-sm font-extrabold text-navy-900 dark:text-white truncate">${uf.courseName} • ${TYPE_LABELS[uf.type] || uf.type}</p>
-                    <p class="text-xs text-slate-400 truncate mt-0.5">${uf.fileName}</p>
+                    <p class="text-sm font-extrabold text-navy-900 dark:text-white overflow-x-auto whitespace-nowrap no-scrollbar">${uf.courseName} • ${TYPE_LABELS[uf.type] || uf.type}</p>
+                    <p class="text-xs text-slate-400 overflow-x-auto whitespace-nowrap no-scrollbar mt-0.5">${uf.fileName}</p>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
                     <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${st.bg} ${st.text}">${uf.score} • ${st.label}</span>
@@ -1165,7 +1164,7 @@
           </div>
           <div class="flex gap-2">
             <input id="input-import-id" type="text" inputmode="numeric" placeholder="مثال: 1111" value="${state.profile.studentId || ''}"
-              class="flex-1 px-4 py-3 rounded-xl bg-surface-light dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-base font-extrabold focus:outline-none focus:border-royal-600" />
+              class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-surface-light dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-base font-extrabold focus:outline-none focus:border-royal-600" />
             <button id="btn-save-import-id" type="button" class="px-5 py-3 rounded-xl bg-navy-900 dark:bg-royal-600 text-white text-sm font-extrabold">حفظ</button>
           </div>
         </section>
@@ -1405,7 +1404,7 @@
         <!-- About Section (Verbatim Approved Message) -->
         <section class="bg-white dark:bg-navy-900 rounded-3xl p-5 border border-slate-200/75 dark:border-slate-800 space-y-3.5">
           <div class="flex items-center gap-3 pb-2.5 border-b border-slate-100 dark:border-slate-800">
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSIjMEYxRTNEIi8+CiAgPCEtLSBMZWZ0IHdoaXRlIGNyb3NzYmFyIC0tPgogIDxyZWN0IHg9IjMzIiB5PSI2NCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gUmlnaHQgcm95YWwgYmx1ZSBjcm9zc2JhciAtLT4KICA8cmVjdCB4PSI1OSIgeT0iNjQiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiMyNTYzRUIiLz4KICA8IS0tIEJhciAxIChMZWZ0LCBXaGl0ZSwgU2hvcnQpIC0tPgogIDxyZWN0IHg9IjI2IiB5PSI1NCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjM4IiByeD0iNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gQmFyIDIgKE1pZGRsZSwgV2hpdGUsIE1lZGl1bSkgLS0+CiAgPHJlY3QgeD0iNTIiIHk9IjM5IiB3aWR0aD0iMTYiIGhlaWdodD0iNTMiIHJ4PSI1IiBmaWxsPSIjRkZGRkZGIi8+CiAgPCEtLSBCYXIgMyAoUmlnaHQsIFJveWFsIEJsdWUsIFRhbGwpIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIyNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjY2IiByeD0iNSIgZmlsbD0iIzI1NjNFQiIvPgo8L3N2Zz4=" alt="معدلي HIBA" class="w-11 h-11 rounded-2xl object-cover" />
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4Ij4KICA8cmVjdCB3aWR0aD0iMTA4IiBoZWlnaHQ9IjEwOCIgcng9IjI0IiBmaWxsPSIjMEYxRTNEIi8+CiAgPCEtLSBMZWZ0IHdoaXRlIGNyb3NzYmFyIC0tPgogIDxyZWN0IHg9IjM4IiB5PSI2MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjYiIGZpbGw9IiNGRkZGRkYiLz4KICA8IS0tIFJpZ2h0IHJveWFsIGJsdWUgY3Jvc3NiYXIgLS0+CiAgPHJlY3QgeD0iNTYiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iNiIgZmlsbD0iIzI1NjNFQiIvPgogIDwhLS0gQmFyIDEgKExlZnQsIFdoaXRlLCBTaG9ydCkgLS0+CiAgPHJlY3QgeD0iMzAiIHk9IjUxIiB3aWR0aD0iMTAiIGhlaWdodD0iMjYiIHJ4PSIzIiBmaWxsPSIjRkZGRkZGIi8+CiAgPCEtLSBCYXIgMiAoTWlkZGxlLCBXaGl0ZSwgTWVkaXVtKSAtLT4KICA8cmVjdCB4PSI0OCIgeT0iNDAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIzNyIgcng9IjMiIGZpbGw9IiNGRkZGRkYiLz4KICA8IS0tIEJhciAzIChSaWdodCwgUm95YWwgQmx1ZSwgVGFsbCkgLS0+CiAgPHJlY3QgeD0iNjYiIHk9IjI5IiB3aWR0aD0iMTAiIGhlaWdodD0iNDgiIHJ4PSIzIiBmaWxsPSIjMjU2M0VCIi8+Cjwvc3ZnPg==" alt="معدلي HIBA" class="w-11 h-11 rounded-2xl object-cover" />
             <div>
               <h3 class="text-base font-black text-navy-900 dark:text-white">عن التطبيق</h3>
               <p class="text-xs text-slate-400">معدلي HIBA • الإصدار 1.0</p>
@@ -1696,7 +1695,7 @@
       const stats = calcAllStats();
       const main = document.getElementById('main-content');
       if (activeTab === 'home') main.innerHTML = renderHome(stats);
-      else if (activeTab === 'courses') main.innerHTML = renderCourses(stats);
+      else if (activeTab === 'courses') { main.innerHTML = renderCourses(stats); requestAnimationFrame(() => document.querySelector('[data-active-year="true"]')?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })); }
       else if (activeTab === 'import') main.innerHTML = renderImport();
       else if (activeTab === 'reports') main.innerHTML = renderReports(stats);
       else if (activeTab === 'profile') main.innerHTML = renderProfile();
@@ -1995,7 +1994,7 @@
     });
 
     // ==================== REMOTE CONFIG & ANDROID SHARE BRIDGE ====================
-    const APP_VERSION = '1.0.1';
+    const APP_VERSION = '1.0.3';
     const REMOTE_CONFIG_URL = 'https://raw.githubusercontent.com/ramiramrar66-tech/hiba-gpa/main/config.json';
     let remoteConfig = null;
     let dismissedAnnouncements = [];

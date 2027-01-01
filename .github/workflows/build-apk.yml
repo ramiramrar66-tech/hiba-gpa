@@ -43,19 +43,19 @@ jobs:
         run: gradle assembleRelease --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk Moadali-HIBA-v1.0.3.apk
+        run: cp app/build/outputs/apk/release/app-release.apk Moadali-HIBA-v1.0.5.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Moadali-HIBA-v1.0.3-APK
-          path: Moadali-HIBA-v1.0.3.apk
+          name: Moadali-HIBA-v1.0.5-APK
+          path: Moadali-HIBA-v1.0.5.apk
 
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.3
-          name: "معدلي HIBA — الإصدار 1.0.3"
+          tag_name: v1.0.5
+          name: "معدلي HIBA — الإصدار 1.0.5"
           body: "يعمل 100% أوفلاين مع خط Cairo المدمج + أيقونة فيكتور عالية الدقة بحرف H واضح بدون إطار أبيض + دعم مشاركة ملفات PDF من واتساب وتلغرام والإشعارات."
-          files: Moadali-HIBA-v1.0.3.apk
+          files: Moadali-HIBA-v1.0.5.apk
           overwrite_files: true

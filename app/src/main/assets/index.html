@@ -15,6 +15,119 @@
       font-style: normal;
       font-display: swap;
     }
+
+    /* Smooth Theme Transitions */
+    body, #app, header, section, button, input, select {
+      transition: background-color 0.32s ease, border-color 0.32s ease, color 0.25s ease;
+    }
+
+    /* Liquid Glass Floating Bottom Navigation */
+    .liquid-glass-nav {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(241, 245, 255, 0.70));
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 34px -8px rgba(15, 30, 61, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+    .dark .liquid-glass-nav {
+      background: linear-gradient(135deg, rgba(15, 30, 61, 0.84), rgba(11, 22, 46, 0.74));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 14px 38px -8px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+    #nav-glass-pill {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.16), rgba(37, 99, 235, 0.08));
+      border: 1px solid rgba(37, 99, 235, 0.30);
+      box-shadow: 0 4px 16px -4px rgba(37, 99, 235, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+      transition: left 0.42s cubic-bezier(0.34, 1.45, 0.64, 1), width 0.38s cubic-bezier(0.34, 1.45, 0.64, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .dark #nav-glass-pill {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.28), rgba(37, 99, 235, 0.14));
+      border: 1px solid rgba(96, 165, 250, 0.38);
+      box-shadow: 0 4px 20px -4px rgba(37, 99, 235, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    /* Toggle Squash Tactile Spring */
+    .squash-btn {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .squash-btn:active {
+      transform: scale(0.91, 0.94);
+    }
+
+    /* Moon <-> Sun Morph Animation */
+    .theme-morph {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .theme-morph-spin {
+      transform: rotate(360deg) scale(0.75);
+    }
+
+    /* Semester Tab Pill Glide */
+    .sem-glide-wrap { position: relative; }
+    .sem-glide-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: calc(50% - 6px);
+      border-radius: 12px;
+      background: #2563EB;
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+      transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Origin-Aware Modal Spring */
+    @keyframes modalSpringIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(24px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-spring {
+      animation: modalSpringIn 0.32s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+
+    /* Inline PDF Scanner Shimmer */
+    @keyframes scanSweep {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .pdf-scan-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .pdf-scan-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.14), transparent);
+      animation: scanSweep 1.15s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .spin-icon { animation: spinSlow 0.85s linear infinite; }
+
+    /* Hold to Confirm Button */
+    .hold-confirm-btn {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .hold-confirm-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.24), rgba(225, 29, 72, 0.38));
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
   </style>
   <script>
     tailwind.config = {
@@ -71,44 +184,47 @@
           <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">المعهد العالي لإدارة الأعمال</p>
         </div>
       </div>
-      <button id="btn-dark-toggle" type="button" title="الوضع الليلي" class="w-11 h-11 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-amber-300 transition-colors hover:border-royal-500 shadow-sm">
-        <i id="icon-theme" data-lucide="moon" class="w-5 h-5"></i>
+      <button id="btn-dark-toggle" type="button" title="الوضع الليلي" class="squash-btn w-11 h-11 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-amber-300 hover:border-royal-500 shadow-sm overflow-hidden">
+        <span id="icon-theme-wrap" class="theme-morph flex items-center justify-center">
+          <i id="icon-theme" data-lucide="moon" class="w-5 h-5"></i>
+        </span>
       </button>
     </header>
 
     <!-- Main Scrollable Content -->
     <main id="main-content" class="flex-1 overflow-y-auto px-4 pt-4 pb-32 space-y-5 fade-in"></main>
 
-    <!-- Bottom Navigation Bar -->
-    <nav class="fixed sm:sticky bottom-0 left-0 right-0 z-40 max-w-[480px] mx-auto bg-white/95 dark:bg-navy-900/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 px-2 pt-2.5 pb-3.5 flex items-end justify-around">
-      <button data-tab="home" class="nav-btn flex flex-col items-center gap-1 w-16 py-1 text-royal-600 dark:text-royal-500 transition-colors">
-        <i data-lucide="home" class="w-6 h-6"></i>
-        <span class="text-xs font-bold">الرئيسية</span>
-      </button>
-      <button data-tab="courses" class="nav-btn flex flex-col items-center gap-1 w-16 py-1 text-slate-400 dark:text-slate-500 transition-colors">
-        <i data-lucide="book-open" class="w-6 h-6"></i>
-        <span class="text-xs font-bold">المواد</span>
-      </button>
-      <button data-tab="import" class="nav-btn -mt-6 flex flex-col items-center gap-1 transition-transform active:scale-95">
-        <span class="w-16 h-16 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white shadow-lg shadow-royal-600/35 flex items-center justify-center ring-4 ring-surface-light dark:ring-navy-950">
-          <i data-lucide="file-up" class="w-7 h-7"></i>
-        </span>
-        <span class="text-xs font-extrabold text-royal-600 dark:text-royal-500">سحب علاماتي</span>
-      </button>
-      <button data-tab="reports" class="nav-btn flex flex-col items-center gap-1 w-16 py-1 text-slate-400 dark:text-slate-500 transition-colors">
-        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
-        <span class="text-xs font-bold">التقارير</span>
-      </button>
-      <button data-tab="profile" class="nav-btn flex flex-col items-center gap-1 w-16 py-1 text-slate-400 dark:text-slate-500 transition-colors">
-        <i data-lucide="user-circle" class="w-6 h-6"></i>
-        <span class="text-xs font-bold">حسابي</span>
-      </button>
-    </nav>
+    <!-- Floating Liquid Glass Bottom Navigation Bar -->
+    <div class="fixed sm:sticky bottom-3 left-3 right-3 z-40 max-w-[456px] mx-auto pointer-events-none">
+      <nav id="liquid-nav" class="liquid-glass-nav pointer-events-auto relative rounded-[28px] px-1.5 py-2 flex items-center justify-between">
+        <div id="nav-glass-pill" style="left:6px;width:64px;"></div>
+        <button data-tab="home" class="nav-btn squash-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-2 rounded-[22px] text-royal-600 dark:text-royal-400">
+          <i data-lucide="home" class="w-5 h-5"></i>
+          <span class="text-[11px] font-extrabold">الرئيسية</span>
+        </button>
+        <button data-tab="courses" class="nav-btn squash-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-2 rounded-[22px] text-slate-500 dark:text-slate-400">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+          <span class="text-[11px] font-bold">المواد</span>
+        </button>
+        <button data-tab="import" class="nav-btn squash-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-2 rounded-[22px] text-royal-600 dark:text-royal-400">
+          <i data-lucide="file-up" class="w-5 h-5"></i>
+          <span class="text-[11px] font-extrabold">سحب PDF</span>
+        </button>
+        <button data-tab="reports" class="nav-btn squash-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-2 rounded-[22px] text-slate-500 dark:text-slate-400">
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          <span class="text-[11px] font-bold">التقارير</span>
+        </button>
+        <button data-tab="profile" class="nav-btn squash-btn relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 py-2 rounded-[22px] text-slate-500 dark:text-slate-400">
+          <i data-lucide="user-circle" class="w-5 h-5"></i>
+          <span class="text-[11px] font-bold">حسابي</span>
+        </button>
+      </nav>
+    </div>
   </div>
 
   <!-- Modal Container -->
   <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div id="modal-panel" class="w-full max-w-[460px] max-h-[88vh] overflow-y-auto bg-white dark:bg-navy-900 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200/70 dark:border-slate-800 fade-in"></div>
+    <div id="modal-panel" class="w-full max-w-[460px] max-h-[88vh] overflow-y-auto bg-white dark:bg-navy-900 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200/70 dark:border-slate-800 modal-spring"></div>
   </div>
 
   <!-- Toast Notification -->
@@ -757,6 +873,17 @@
              </div>`
           : `<span class="text-lg font-black text-slate-400">—</span>`;
       }
+      const yearGpaBox = document.getElementById('live-year-gpa');
+      if (yearGpaBox) {
+        const yGpa = stats.years[selectedYear].gpa;
+        const yPass = getGpaPassLabel(yGpa);
+        yearGpaBox.innerHTML = yGpa !== null
+          ? `<div class="flex items-center gap-2">
+               <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${yPass.cls}">${yPass.label}</span>
+               <span class="text-lg font-black ${yGpa >= 60 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${yGpa.toFixed(2)}%</span>
+             </div>`
+          : `<span class="text-lg font-black text-slate-400">—</span>`;
+      }
     }
 
     // ==================== RENDER: HOME ====================
@@ -1002,9 +1129,10 @@
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">${yearTabs}</div>
 
         <div class="bg-white dark:bg-navy-900 rounded-2xl p-3.5 border border-slate-200/75 dark:border-slate-800 space-y-3">
-          <div class="grid grid-cols-2 gap-2.5">
-            <button data-select-sem="1" class="py-2.5 rounded-xl text-sm font-extrabold transition-all ${selectedSem === 1 ? 'bg-royal-600 text-white shadow-sm' : 'bg-surface-light dark:bg-navy-950 text-slate-500'}">الفصل الأول</button>
-            <button data-select-sem="2" class="py-2.5 rounded-xl text-sm font-extrabold transition-all ${selectedSem === 2 ? 'bg-royal-600 text-white shadow-sm' : 'bg-surface-light dark:bg-navy-950 text-slate-500'}">الفصل الثاني</button>
+          <div class="sem-glide-wrap grid grid-cols-2 gap-1 p-1 rounded-2xl bg-surface-light dark:bg-navy-950 border border-slate-200/60 dark:border-slate-800">
+            <div class="sem-glide-pill" style="right:4px;transform:translateX(${selectedSem === 2 ? '-100%' : '0%'});"></div>
+            <button data-select-sem="1" class="squash-btn relative z-10 py-2.5 rounded-xl text-sm font-extrabold transition-colors ${selectedSem === 1 ? 'text-white' : 'text-slate-500 dark:text-slate-400'}">الفصل الأول</button>
+            <button data-select-sem="2" class="squash-btn relative z-10 py-2.5 rounded-xl text-sm font-extrabold transition-colors ${selectedSem === 2 ? 'text-white' : 'text-slate-500 dark:text-slate-400'}">الفصل الثاني</button>
           </div>
           ${selectedYear >= 4 ? `
             <div>
@@ -1025,6 +1153,23 @@
                 : `<span class="text-lg font-black text-slate-400">—</span>`}
             </div>
           </div>
+          ${selectedSem === 2 ? (() => {
+            const yGpa = stats.years[selectedYear].gpa;
+            const yPass = getGpaPassLabel(yGpa);
+            return `
+              <div class="flex items-center justify-between pt-2.5 mt-1 border-t border-slate-100 dark:border-slate-800 text-sm">
+                <span class="text-navy-900 dark:text-white font-black">المعدل النهائي للسنة:</span>
+                <div id="live-year-gpa">
+                  ${yGpa !== null
+                    ? `<div class="flex items-center gap-2">
+                         <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${yPass.cls}">${yPass.label}</span>
+                         <span class="text-lg font-black ${yGpa >= 60 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${yGpa.toFixed(2)}%</span>
+                       </div>`
+                    : `<span class="text-lg font-black text-slate-400">—</span>`}
+                </div>
+              </div>
+            `;
+          })() : ''}
         </div>
 
         <div class="flex items-center gap-2">
@@ -1169,16 +1314,42 @@
           </div>
         </section>
 
-        <!-- Step 2: Upload PDF -->
-        <label class="block cursor-pointer bg-white dark:bg-navy-900 rounded-3xl p-6 border-2 border-dashed border-royal-600/45 hover:border-royal-600 text-center space-y-3 transition-colors">
+        <!-- Step 2: Upload PDF with Inline Progress / Success Indicator -->
+        <label id="pdf-dropzone" class="squash-btn block cursor-pointer bg-white dark:bg-navy-900 rounded-3xl p-6 border-2 border-dashed ${pdfUploadState === 'loading' ? 'border-royal-600 pdf-scan-shimmer' : pdfUploadState === 'success' ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-500/10' : pdfUploadState === 'error' ? 'border-rose-500 bg-rose-50/40 dark:bg-rose-500/10' : 'border-royal-600/45 hover:border-royal-600'} text-center space-y-3 transition-all">
           <input id="input-pdf-files" type="file" accept="application/pdf" multiple class="hidden" />
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-royal-600/10 text-royal-600 dark:text-royal-500 flex items-center justify-center">
-            <i data-lucide="file-plus-2" class="w-7 h-7"></i>
-          </div>
-          <div>
-            <p class="text-base font-black text-navy-900 dark:text-white">2. اضغط هنا لاختيار ملفات العلامات (PDF)</p>
-            <p class="text-xs text-slate-400 mt-1">يمكنك اختيار ملف واحد أو عدة ملفات معاً</p>
-          </div>
+          ${pdfUploadState === 'loading' ? `
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-royal-600/15 text-royal-600 dark:text-royal-400 flex items-center justify-center">
+              <i data-lucide="loader-2" class="w-7 h-7 spin-icon"></i>
+            </div>
+            <div>
+              <p class="text-base font-black text-royal-600 dark:text-royal-400">${pdfUploadMsg || 'جارٍ سحب علامتك من الملف...'}</p>
+              <p class="text-xs text-slate-400 mt-1">يتم البحث عن رقمك الذاتي وحساب ترتيبك الآن</p>
+            </div>
+          ` : pdfUploadState === 'success' ? `
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <p class="text-base font-black text-emerald-600 dark:text-emerald-400">${pdfUploadMsg || 'تم سحب علامتك بنجاح!'}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">راجع النتيجة بالأسفل ثم اضغط حفظ — أو اضغط لإضافة ملف آخر</p>
+            </div>
+          ` : pdfUploadState === 'error' ? `
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+              <i data-lucide="alert-circle" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <p class="text-base font-black text-rose-600 dark:text-rose-400">${pdfUploadMsg || 'تعذّرت قراءة الملف'}</p>
+              <p class="text-xs text-slate-500 mt-1">تأكد من رقمك الذاتي ثم اضغط للمحاولة مرة أخرى</p>
+            </div>
+          ` : `
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-royal-600/10 text-royal-600 dark:text-royal-500 flex items-center justify-center">
+              <i data-lucide="file-plus-2" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <p class="text-base font-black text-navy-900 dark:text-white">2. اضغط هنا لاختيار ملفات العلامات (PDF)</p>
+              <p class="text-xs text-slate-400 mt-1">يمكنك اختيار ملف واحد أو عدة ملفات معاً</p>
+            </div>
+          `}
         </label>
 
         ${pendingHtml}
@@ -1398,7 +1569,11 @@
               <span>استعادة نسخة</span>
             </label>
           </div>
-          <button id="btn-reset-all" type="button" class="w-full py-2.5 rounded-xl text-rose-600 dark:text-rose-400 text-xs font-extrabold hover:bg-rose-500/10 transition-colors">مسح جميع العلامات والبدء من جديد</button>
+          <button id="btn-reset-all" type="button" class="hold-confirm-btn w-full py-3.5 px-4 rounded-2xl border border-rose-500/30 bg-rose-500/8 text-rose-600 dark:text-rose-400 text-xs font-extrabold flex items-center justify-center gap-2">
+            <span id="hold-reset-fill" class="hold-confirm-fill"></span>
+            <i data-lucide="trash-2" class="w-4 h-4 relative z-10"></i>
+            <span id="hold-reset-label" class="relative z-10">اضغط مطوّلاً لمسح جميع العلامات</span>
+          </button>
         </section>
 
         <!-- About Section (Verbatim Approved Message) -->
@@ -1407,7 +1582,7 @@
             <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4Ij4KICA8cmVjdCB3aWR0aD0iMTA4IiBoZWlnaHQ9IjEwOCIgcng9IjI0IiBmaWxsPSIjMEYxRTNEIi8+CiAgPCEtLSBMZWZ0IHdoaXRlIGNyb3NzYmFyIC0tPgogIDxyZWN0IHg9IjM4IiB5PSI2MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjYiIGZpbGw9IiNGRkZGRkYiLz4KICA8IS0tIFJpZ2h0IHJveWFsIGJsdWUgY3Jvc3NiYXIgLS0+CiAgPHJlY3QgeD0iNTYiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iNiIgZmlsbD0iIzI1NjNFQiIvPgogIDwhLS0gQmFyIDEgKExlZnQsIFdoaXRlLCBTaG9ydCkgLS0+CiAgPHJlY3QgeD0iMzAiIHk9IjUxIiB3aWR0aD0iMTAiIGhlaWdodD0iMjYiIHJ4PSIzIiBmaWxsPSIjRkZGRkZGIi8+CiAgPCEtLSBCYXIgMiAoTWlkZGxlLCBXaGl0ZSwgTWVkaXVtKSAtLT4KICA8cmVjdCB4PSI0OCIgeT0iNDAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIzNyIgcng9IjMiIGZpbGw9IiNGRkZGRkYiLz4KICA8IS0tIEJhciAzIChSaWdodCwgUm95YWwgQmx1ZSwgVGFsbCkgLS0+CiAgPHJlY3QgeD0iNjYiIHk9IjI5IiB3aWR0aD0iMTAiIGhlaWdodD0iNDgiIHJ4PSIzIiBmaWxsPSIjMjU2M0VCIi8+Cjwvc3ZnPg==" alt="معدلي HIBA" class="w-11 h-11 rounded-2xl object-cover" />
             <div>
               <h3 class="text-base font-black text-navy-900 dark:text-white">عن التطبيق</h3>
-              <p class="text-xs text-slate-400">معدلي HIBA • الإصدار 1.0</p>
+              <p class="text-xs text-slate-400">معدلي HIBA • الإصدار 1.0.5</p>
             </div>
           </div>
           <div class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 space-y-2.5">
@@ -1682,13 +1857,13 @@
 
       document.querySelectorAll('.nav-btn[data-tab]').forEach(btn => {
         const t = btn.dataset.tab;
-        if (t === 'import') return;
-        if (t === activeTab) {
-          btn.classList.add('text-royal-600', 'dark:text-royal-500');
-          btn.classList.remove('text-slate-400', 'dark:text-slate-500');
-        } else {
-          btn.classList.remove('text-royal-600', 'dark:text-royal-500');
-          btn.classList.add('text-slate-400', 'dark:text-slate-500');
+        const isActive = t === activeTab;
+        btn.classList.toggle('text-royal-600', isActive);
+        btn.classList.toggle('dark:text-royal-400', isActive);
+        btn.classList.toggle('text-slate-500', !isActive);
+        btn.classList.toggle('dark:text-slate-400', !isActive);
+        if (isActive) {
+          requestAnimationFrame(() => updateLiquidNavPill(btn));
         }
       });
 
@@ -1804,21 +1979,31 @@
         if (!files.length) return;
         const sid = (document.getElementById('input-import-id')?.value || state.profile.studentId || '').trim();
         if (!sid) {
-          showToast('اكتب رقمك الذاتي أولاً لنبحث عن علامتك', 'alert-circle');
+          pdfUploadState = 'error';
+          pdfUploadMsg = 'اكتب رقمك الذاتي أولاً لنبحث عن علامتك';
+          render();
           return;
         }
         state.profile.studentId = sid;
         saveState();
-        showToast(`جارٍ قراءة ${files.length} ملف...`, 'loader-2');
+        pdfUploadState = 'loading';
+        pdfUploadMsg = `جارٍ سحب العلامة من ${files.length === 1 ? 'الملف' : files.length + ' ملفات'}...`;
+        render();
+        await new Promise(r => setTimeout(r, 260));
         try {
           for (const f of files) {
             const parsed = await parseHibaPdfFile(f, sid);
             pendingPdfImports.push(parsed);
           }
+          pdfUploadState = 'success';
+          pdfUploadMsg = files.length === 1 ? 'تم سحب علامتك بنجاح!' : `تم سحب ${files.length} ملفات بنجاح!`;
           render();
-          showToast('تمت القراءة! راجع علامتك ثم اضغط حفظ');
+          clearTimeout(pdfResetTimer);
+          pdfResetTimer = setTimeout(() => { if (pdfUploadState === 'success') { pdfUploadState = 'idle'; if (activeTab === 'import') render(); } }, 3800);
         } catch (err) {
-          showToast('تعذرت قراءة أحد ملفات PDF', 'alert-triangle');
+          pdfUploadState = 'error';
+          pdfUploadMsg = 'تعذّرت قراءة أحد ملفات PDF';
+          render();
         }
       });
 
@@ -1909,7 +2094,8 @@
         });
       }
 
-      document.getElementById('btn-save-profile')?.addEventListener('click', () => {
+      document.getElementById('btn-save-profile')?.addEventListener('click', (e) => {
+        const btn = e.currentTarget;
         state.profile.studentName = document.getElementById('prof-name').value.trim();
         state.profile.studentId = document.getElementById('prof-id').value.trim();
         state.profile.currentYear = Number(document.getElementById('prof-year').value);
@@ -1918,8 +2104,7 @@
         }
         selectedYear = state.profile.currentYear;
         saveState();
-        render();
-        showToast('تم حفظ بياناتك بنجاح');
+        runButtonProgress(btn, 'تم حفظ بياناتك', () => render());
       });
 
       document.getElementById('btn-backup-export')?.addEventListener('click', () => {
@@ -1954,29 +2139,51 @@
         }
       });
 
-      document.getElementById('btn-reset-all')?.addEventListener('click', () => {
-        openModal(`
-          <div class="space-y-4 text-center">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center"><i data-lucide="trash-2" class="w-6 h-6"></i></div>
-            <div>
-              <h3 class="text-base font-black text-navy-900 dark:text-white">مسح جميع البيانات؟</h3>
-              <p class="text-xs text-slate-500 mt-1">سيتم حذف جميع العلامات والملفات المحفوظة.</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button id="confirm-reset-no" type="button" class="py-3 rounded-xl bg-surface-light dark:bg-navy-800 text-sm font-bold">إلغاء</button>
-              <button id="confirm-reset-yes" type="button" class="py-3 rounded-xl bg-rose-600 text-white text-sm font-extrabold">نعم، امسح</button>
-            </div>
-          </div>
-        `);
-        document.getElementById('confirm-reset-no').addEventListener('click', closeModal);
-        document.getElementById('confirm-reset-yes').addEventListener('click', () => {
-          state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-          saveState();
-          closeModal();
-          render();
-          showToast('تم مسح جميع البيانات');
-        });
-      });
+      // Hold-to-Confirm Reset All (with haptic vibration ONLY on completion)
+      const resetBtn = document.getElementById('btn-reset-all');
+      if (resetBtn) {
+        const fillEl = document.getElementById('hold-reset-fill');
+        const labelEl = document.getElementById('hold-reset-label');
+        let holdInterval = null;
+        let holdStart = 0;
+        const HOLD_MS = 1500;
+
+        const cancelHold = () => {
+          if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+          if (fillEl) fillEl.style.width = '0%';
+          if (labelEl) labelEl.textContent = 'اضغط مطوّلاً لمسح جميع العلامات';
+        };
+
+        const startHold = (e) => {
+          if (e.type === 'mousedown' && e.button !== 0) return;
+          cancelHold();
+          holdStart = Date.now();
+          if (labelEl) labelEl.textContent = 'استمر بالضغط للتأكيد...';
+          holdInterval = setInterval(() => {
+            const pct = Math.min(100, ((Date.now() - holdStart) / HOLD_MS) * 100);
+            if (fillEl) fillEl.style.width = pct + '%';
+            if (pct >= 100) {
+              cancelHold();
+              try {
+                if (window.AndroidBridge && typeof window.AndroidBridge.vibrate === 'function') {
+                  window.AndroidBridge.vibrate(60);
+                } else if (navigator.vibrate) {
+                  navigator.vibrate(60);
+                }
+              } catch (_) {}
+              state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+              saveState();
+              render();
+              showToast('تم مسح جميع العلامات بنجاح');
+            }
+          }, 30);
+        };
+
+        resetBtn.addEventListener('pointerdown', startHold);
+        resetBtn.addEventListener('pointerup', cancelHold);
+        resetBtn.addEventListener('pointerleave', cancelHold);
+        resetBtn.addEventListener('pointercancel', cancelHold);
+      }
     }
 
     // ==================== GLOBAL STATIC LISTENERS ====================
@@ -1988,13 +2195,54 @@
     });
 
     document.getElementById('btn-dark-toggle').addEventListener('click', () => {
+      const wrap = document.getElementById('icon-theme-wrap');
+      if (wrap) {
+        wrap.classList.add('theme-morph-spin');
+        setTimeout(() => wrap.classList.remove('theme-morph-spin'), 340);
+      }
       state.darkMode = !state.darkMode;
       saveState();
       render();
     });
 
+    // ==================== MICRO-INTERACTION HELPERS ====================
+    let pdfUploadState = 'idle';
+    let pdfUploadMsg = '';
+    let pdfResetTimer = null;
+
+    function updateLiquidNavPill(activeBtn) {
+      const pill = document.getElementById('nav-glass-pill');
+      const nav = document.getElementById('liquid-nav');
+      if (!pill || !nav || !activeBtn) return;
+      const navRect = nav.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      pill.style.left = (btnRect.left - navRect.left) + 'px';
+      pill.style.width = btnRect.width + 'px';
+    }
+    window.addEventListener('resize', () => {
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${activeTab}"]`);
+      if (activeBtn) updateLiquidNavPill(activeBtn);
+    });
+
+    function runButtonProgress(btn, doneText, onDone) {
+      if (!btn || btn.dataset.busy === '1') return;
+      btn.dataset.busy = '1';
+      btn.innerHTML = '<span class="inline-flex items-center justify-center gap-2"><i data-lucide="loader-2" class="w-4 h-4 spin-icon"></i><span>جارٍ الحفظ...</span></span>';
+      lucide.createIcons();
+      setTimeout(() => {
+        btn.classList.remove('bg-royal-600', 'bg-navy-900');
+        btn.classList.add('bg-emerald-600', 'text-white');
+        btn.innerHTML = `<span class="inline-flex items-center justify-center gap-1.5"><i data-lucide="check" class="w-4 h-4"></i><span>${doneText}</span></span>`;
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.dataset.busy = '0';
+          if (onDone) onDone();
+        }, 650);
+      }, 280);
+    }
+
     // ==================== REMOTE CONFIG & ANDROID SHARE BRIDGE ====================
-    const APP_VERSION = '1.0.3';
+    const APP_VERSION = '1.0.5';
     const REMOTE_CONFIG_URL = 'https://raw.githubusercontent.com/ramiramrar66-tech/hiba-gpa/main/config.json';
     let remoteConfig = null;
     let dismissedAnnouncements = [];
@@ -2035,8 +2283,9 @@
           showToast('تم استلام الملف! اكتب رقمك الذاتي واضغط حفظ لقراءة علامتك', 'file-check');
           return;
         }
+        pdfUploadState = 'loading';
+        pdfUploadMsg = 'جارٍ سحب علامتك من الملف المشترك...';
         render();
-        showToast('جارٍ قراءة الملف المستلم من المشاركة...', 'loader-2');
         const binStr = atob(base64Data);
         const bytes = new Uint8Array(binStr.length);
         for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
@@ -2044,8 +2293,11 @@
         const file = new File([blob], fileName || 'ملف_مشترك.pdf', { type: 'application/pdf' });
         const parsed = await parseHibaPdfFile(file, sid);
         pendingPdfImports.push(parsed);
+        pdfUploadState = 'success';
+        pdfUploadMsg = 'تم سحب علامتك من المشاركة بنجاح!';
         render();
-        showToast('تم سحب علامتك من الملف! راجعها ثم اضغط حفظ');
+        clearTimeout(pdfResetTimer);
+        pdfResetTimer = setTimeout(() => { if (pdfUploadState === 'success') { pdfUploadState = 'idle'; if (activeTab === 'import') render(); } }, 3800);
       } catch (err) {
         showToast('تعذرت قراءة الملف المستلم', 'alert-triangle');
       }
